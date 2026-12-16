@@ -237,7 +237,11 @@ export default function ImplementationServicesPage(props: Props) {
                       {p.includes.map((item) => (
                         <li key={item} className="flex items-start gap-2">
                           <Check className={`mt-0.5 w-5 h-5 flex-shrink-0 ${featured ? "text-emerald-400" : "text-emerald-600"}`} aria-hidden="true" />
-                          <span className={featured ? "text-slate-100" : "text-slate-700"}>{item}</span>
+                          {item === p.highlightedInclude ? (
+                            <strong className="text-balance font-bold text-amber-400">{item}</strong>
+                          ) : (
+                            <span className={featured ? "text-slate-100" : "text-slate-700"}>{item}</span>
+                          )}
                         </li>
                       ))}
                     </ul>
