@@ -22,12 +22,14 @@ import {
   Undo2,
   Users,
   Workflow,
+  Zap,
 } from "lucide-react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ImplementationConsultationForm from "./ImplementationConsultationForm";
 import type { ImplementationPackage } from "../lib/commercial-api";
 import {
+  aiExecutiveAssistant,
   automation,
   certification,
   challenge,
@@ -253,6 +255,21 @@ export default function ImplementationServicesPage(props: Props) {
                 );
               })}
             </div>
+            <aside aria-labelledby="impl-assistant" className="mt-10 rounded-2xl border border-blue-100 bg-blue-50 p-6 sm:p-8 lg:mt-14">
+              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-blue-700">
+                <Zap className="h-5 w-5 shrink-0" aria-hidden="true" />
+                {aiExecutiveAssistant.label}
+              </p>
+              <h3 id="impl-assistant" className="mt-2 text-xl font-bold text-slate-900 sm:text-2xl">{aiExecutiveAssistant.headline}</h3>
+              <p className="mt-3 max-w-4xl leading-relaxed text-slate-700">{aiExecutiveAssistant.body}</p>
+              <figure className="mt-6 rounded-lg border-l-4 border-blue-600 bg-white p-4 sm:p-5">
+                <figcaption className="font-bold text-blue-700">{aiExecutiveAssistant.exampleLabel}</figcaption>
+                <blockquote className="mt-2 max-w-4xl leading-relaxed text-slate-700">
+                  <p>{aiExecutiveAssistant.example}</p>
+                </blockquote>
+              </figure>
+              <p className="mt-4 text-sm text-slate-600">{aiExecutiveAssistant.terms}</p>
+            </aside>
           </div>
         </section>
 
