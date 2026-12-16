@@ -1,6 +1,6 @@
 // Implementation Services page content (Kabba_Sales_Website #19).
-// Transcribed from the owner-approved PDF. Keep wording, order and prices as
-// approved; layout lives in ImplementationServicesPage.tsx. These are
+// Based on the owner-approved PDF, with subsequent package updates.
+// Layout lives in ImplementationServicesPage.tsx. These are
 // optional professional services, priced separately from the Kabba software
 // subscription — nothing here is charged online.
 
@@ -92,8 +92,9 @@ export const packages: ImplementationPackageInfo[] = [
     description: "Everything in Launch plus complete operational setup, training & Go-Live Certification.",
     includes: [
       "Everything in Kabba Launch",
-      "Payment gateway config",
+      "Payment gateway setup & testing",
       "Twilio SMS setup & testing",
+      "ChatGPT and Grok bot setup",
       "Business email setup",
       "CRM & comm templates",
       "Full automation config",
@@ -116,6 +117,15 @@ export const packages: ImplementationPackageInfo[] = [
     cta: "Discuss Growth",
   },
 ];
+
+export const aiExecutiveAssistant = {
+  label: "Kabba AI Executive Assistant",
+  headline: "Run your rental business without being tied to your desk.",
+  body: "Your assistant helps you spot problems early and decide what to hand off to your crew. That leaves you more time to follow up on quotes, visit jobsites and win new business.",
+  exampleLabel: "What a morning briefing could sound like",
+  example: "“The skid steer assigned to your 9\u00a0a.m. delivery isn’t due back until 11. The spare is in the yard waiting for its Rental Ready inspection. I’d have the shop check it first. If it passes, dispatch can send the spare and keep your customer on schedule.”",
+  terms: "Kabba Professional includes setup for both bots. You control their access. Any required AI subscriptions are billed separately.",
+};
 
 export const automation = {
   heading: "Every manual task, eliminated.",
