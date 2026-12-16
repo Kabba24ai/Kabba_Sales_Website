@@ -66,11 +66,14 @@ export interface ImplementationPackageInfo {
   cadence: string;
   description: string;
   includes: string[];
+  highlightedInclude?: string;
   cta: string;
   badge?: string;
 }
 
 export const packagesHeading = "The fastest path to operational.";
+
+const botSetup = "ChatGPT and Grok Bot Setup";
 
 export const packages: ImplementationPackageInfo[] = [
   {
@@ -94,7 +97,7 @@ export const packages: ImplementationPackageInfo[] = [
       "Everything in Kabba Launch",
       "Payment gateway setup & testing",
       "Twilio SMS setup & testing",
-      "ChatGPT and Grok bot setup",
+      botSetup,
       "Business email setup",
       "CRM & comm templates",
       "Full automation config",
@@ -103,6 +106,7 @@ export const packages: ImplementationPackageInfo[] = [
       "Sitemap Installation",
       "Go-Live Certification",
     ],
+    highlightedInclude: botSetup,
     cta: "Discuss Professional",
     badge: "Most Complete",
   },
