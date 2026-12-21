@@ -285,7 +285,7 @@ export default function PrivacyPolicyPage({
           <section className="mb-12">
             <h2 className="text-2xl font-semibold text-slate-900 mb-4">Contact Us</h2>
             <p className="text-slate-700 leading-relaxed mb-4">
-              If you have questions about this Privacy Policy or our data practices, please contact us by completing the form on our Contact Us page. We will respond as promptly as possible.
+              If you have questions about this Privacy Policy or our data practices, please contact us using the options on our Contact Us page, including our support request channel. We will respond as promptly as possible.
             </p>
             <button
               onClick={onViewContact}
