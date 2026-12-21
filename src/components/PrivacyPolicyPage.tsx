@@ -44,11 +44,11 @@ export default function PrivacyPolicyPage({
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h1 className="text-4xl font-bold text-slate-900 mb-2">Privacy Policy</h1>
-        <p className="text-slate-600 mb-12">Last updated: 11/24/2026</p>
+        <p className="text-slate-600 mb-12">Last updated: 12/21/2026</p>
 
         <div className="prose prose-slate max-w-none">
           <p className="text-slate-700 leading-relaxed mb-8">
-            KABBA.ai ("KABBA," "we," "us," or "our") respects your privacy and is committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, disclose, and safeguard information when you visit our website, use our software, or interact with our services.
+            KABBA.ai ("KABBA," "we," "us," or "our") respects your privacy and is committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, disclose, and safeguard information when you visit our website, use our software (including the KABBA.AI mobile app), or interact with our services.
           </p>
 
           <p className="text-slate-700 leading-relaxed mb-12">
@@ -165,6 +165,50 @@ export default function PrivacyPolicyPage({
             </p>
             <p className="text-slate-700 leading-relaxed">
               Authorized administrators can disconnect Google Search Console from within Marketing Intelligence at any time. KABBA then attempts to revoke the authorization at Google and removes the stored Google credentials, selected property, and saved search report. Limited connection, security, and audit records may be retained for legitimate operational purposes. Any future use of Google data for additional features will require appropriate updated disclosures and authorization before it is enabled.
+            </p>
+          </section>
+
+          <section className="mb-12">
+            <h2 className="text-2xl font-semibold text-slate-900 mb-4">KABBA.AI Mobile App</h2>
+            <p className="text-slate-700 leading-relaxed mb-4">
+              KABBA.AI is the mobile companion to our rental management platform. It is intended for authorized personnel of rental businesses using KABBA, not for public consumer registration. This section applies to the mobile app regardless of which rental business uses it.
+            </p>
+            <h3 className="text-xl font-semibold text-slate-900 mb-3">Information collected and how we use it</h3>
+            <p className="text-slate-700 leading-relaxed mb-3">
+              Depending on the features used, the app collects information entered, captured or uploaded by authorized users, and certain information automatically from their devices:
+            </p>
+            <ul className="list-disc pl-6 mb-4 text-slate-700 space-y-2">
+              <li>Customer and business contact details, including names, email addresses, phone numbers and physical addresses.</li>
+              <li>Rental transaction and purchase history, including products, orders, rental dates, prices and payment records. Payment card information entered to pay for an order is used to process the transaction through the rental business's payment processor.</li>
+              <li>Photos, videos and accompanying audio, including equipment, deliveries, returns, inspections, damage, parts and driver's license images and expiration dates.</li>
+              <li>Signatures, checklist responses, notes and other content entered by authorized users.</li>
+              <li>Account and user identifiers, device and app installation identifiers, and push notification tokens.</li>
+              <li>App interactions, approximate location derived from network information, crash reports and diagnostic information such as device model, operating system and app version.</li>
+            </ul>
+            <p className="text-slate-700 leading-relaxed mb-4">
+              We use these categories to operate and secure the platform, identify authorized users, manage rental transactions and billing, coordinate deliveries and returns, document equipment condition, administer inspections and damage records, send work-related notifications, provide support, troubleshoot issues and understand and improve app performance and usability. Information may be associated with a customer, employee, account or device identifier.
+            </p>
+            <h3 className="text-xl font-semibold text-slate-900 mb-3">Rental companies and service providers</h3>
+            <p className="text-slate-700 leading-relaxed mb-4">
+              Each rental business manages its own customer, employee and operational records in KABBA. We process those records to provide the platform to that business, rather than making them available to unrelated rental businesses. Rental companies may have additional privacy policies governing their own handling of personal information.
+            </p>
+            <p className="text-slate-700 leading-relaxed mb-4">
+              We use Google Firebase (Google LLC) for push notifications, app usage analytics and crash diagnostics, including Firebase Cloud Messaging, Google Analytics for Firebase and Firebase Crashlytics. These services receive device or installation identifiers, app interaction and diagnostic data, network-derived approximate location and device information as appropriate to the service. Payment processors receive information necessary to process transactions. Hosting, communications and other service providers may receive information necessary for their services. We require providers receiving app data to provide protection consistent with or equivalent to this policy and applicable privacy requirements. For information about Google's practices, see <a href="https://policies.google.com/privacy" className="text-blue-600 hover:text-blue-700 underline" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
+            </p>
+            <h3 className="text-xl font-semibold text-slate-900 mb-3">Advertising and tracking</h3>
+            <p className="text-slate-700 leading-relaxed mb-4">
+              The app does not display advertising. KABBA does not sell app personal information or use it for targeted advertising or tracking people across other companies' apps or websites. App analytics are used to understand and improve the service, not to personalize advertisements.
+            </p>
+            <h3 className="text-xl font-semibold text-slate-900 mb-3">Retention and deletion</h3>
+            <p className="text-slate-700 leading-relaxed mb-4">
+              Rental businesses retain records as necessary to administer rentals, maintain business and financial records, resolve warranty claims, damage claims or disputes, and comply with applicable legal requirements. Some photos and videos may be removed sooner automatically or under a business's retention settings. We retain associated account, analytics and diagnostic information as needed to operate, maintain and secure the service, subject to applicable retention requirements. When information is no longer required, it is deleted or de-identified where appropriate. Deletion requests may be subject to legitimate recordkeeping obligations, legal holds and other lawful exceptions.
+            </p>
+            <h3 className="text-xl font-semibold text-slate-900 mb-3">Privacy choices and requests</h3>
+            <p className="text-slate-700 leading-relaxed mb-4">
+              App users can change camera, microphone, photo library and notification permissions in their device settings. Disabling a permission may prevent related functions from working. Where processing depends on consent, users may withdraw consent or request changes to optional data collection by contacting their employer or KABBA using the contact details below. Withdrawal does not affect processing that occurred before withdrawal, and some information may need to be retained or processed for lawful business purposes.
+            </p>
+            <p className="text-slate-700 leading-relaxed">
+              Customers seeking access, correction or deletion of rental records should contact the rental business responsible for their records. Authorized personnel can contact their employer about employee records or account removal. You can also contact KABBA through our <a href="/contact" className="text-blue-600 hover:text-blue-700 underline">Contact Us page</a> to withdraw consent, request access, correction or deletion of personal information, or ask for account deletion. We will assist or direct your request to the appropriate business, verify the request as needed and respond in accordance with applicable law.
             </p>
           </section>
 
