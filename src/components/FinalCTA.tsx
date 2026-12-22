@@ -39,7 +39,7 @@ export default function FinalCTA({ onStartTrial }: FinalCTAProps) {
               {trial.startTrial}
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition" size={24} />
             </button>
-            <button className="group relative bg-white hover:bg-slate-100 text-blue-600 px-10 py-5 rounded-lg font-bold text-xl transition shadow-xl flex items-center justify-center">
+            <div className="group relative cursor-pointer bg-white hover:bg-slate-100 text-blue-600 px-10 py-5 rounded-lg font-bold text-xl transition shadow-xl flex items-center justify-center">
               <Eye className="mr-2" size={24} />
               See the Product First
 
@@ -56,7 +56,7 @@ export default function FinalCTA({ onStartTrial }: FinalCTAProps) {
                   Admin Demo
                 </button>
               </div>
-            </button>
+            </div>
           </div>
 
           <div className="inline-block bg-blue-800/50 px-8 py-4 rounded-full border border-blue-500/50">

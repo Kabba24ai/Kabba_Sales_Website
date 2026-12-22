@@ -1,12 +1,41 @@
-# Single-page application fallback for Apache.
-# The site is a client-side router (react-router). Any path that is not a real file or directory
-# must be served index.html so deep links (for example /start-trial?access=...) and browser
-# reloads work instead of returning the server's 404. Vite copies this file into dist/, and the
-# deploy workflow syncs dist/ to the web root.
+# kabba.ai on Apache. Vite copies this file into dist/, and the deploy workflow
+# syncs dist/ to the web root.
+#
+# - robots.txt, llms.txt and sitemap.xml are served as UTF-8 text and XML.
+# - Public pages are prerendered at build time (scripts/prerender.mjs): / is
+#   index.html, /pricing is pricing.html, and so on. The address and its query
+#   string stay as requested, and the browser app takes over from there.
+# - Every other path (private links such as /support/case?t=..., checkout
+#   steps, unknown URLs) gets the app shell and the client-side router
+#   (react-router) renders it, so deep links and reloads keep working. If
+#   app-shell.html is missing, index.html stands in, as before.
+
+AddDefaultCharset utf-8
+<IfModule mod_mime.c>
+  AddType text/plain .txt
+  AddType application/xml .xml
+  AddCharset utf-8 .txt .xml .html
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
   RewriteRule ^index\.html$ - [L]
+
+  # /pricing → pricing.html, when that prerendered page exists. One path
+  # segment only: Apache cuts REQUEST_FILENAME at the first missing folder, so
+  # for /support/case it would test support.html and loop.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^([a-z0-9-]+)$ $1.html [L]
+
+  # Any other path that is not a real file or directory → the app shell.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/app-shell.html -f
+  RewriteRule . /app-shell.html [L]
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]

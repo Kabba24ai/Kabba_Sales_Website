@@ -46,8 +46,8 @@ return (
                     {trial.startTrial}
                     <ArrowRight className="ml-2 group-hover:translate-x-1 transition" size={20} />
                 </button>
-                <button
-                  className="group relative bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-300 px-8 py-4 rounded-lg font-semibold text-lg transition flex items-center justify-center">
+                <div
+                  className="group relative cursor-pointer bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-300 px-8 py-4 rounded-lg font-semibold text-lg transition flex items-center justify-center">
                   <Eye className="mr-2" size={20} />
                   See the Product Instantly
 
@@ -64,7 +64,7 @@ return (
                       Admin Demo
                     </button>
                   </div>
-                </button>
+                </div>
             </div>
 
             <div className="inline-block bg-white px-6 py-3 rounded-full shadow-md border border-slate-200">

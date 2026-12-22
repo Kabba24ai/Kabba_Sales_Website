@@ -1,5 +1,8 @@
-import { ChangeEvent, InputHTMLAttributes, useLayoutEffect, useRef } from "react";
+import { ChangeEvent, InputHTMLAttributes, useEffect, useLayoutEffect, useRef } from "react";
 import { formatUsPhone, nextUsPhoneEdit } from "../lib/phone";
+
+// useLayoutEffect in the browser; the build-time prerender has no layout to measure.
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /**
  * A phone field that shows U.S. numbers as (615) 969-3789 while people type,
@@ -17,7 +20,7 @@ export default function UsPhoneInput({ value, onValueChange, onBlur, ...rest }: 
   const ref = useRef<HTMLInputElement>(null);
   const caret = useRef<number | null>(null);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const el = ref.current;
     if (caret.current !== null && el && document.activeElement === el) {
       el.setSelectionRange(caret.current, caret.current);

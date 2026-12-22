@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import RouteLink from './RouteLink';
 
 interface FooterProps {
   onViewOurStory?: () => void;
@@ -31,17 +32,17 @@ export default function Footer({ onViewOurStory, onViewContact, onViewProduct, o
             <h4 className="font-semibold mb-4">Features</h4>
             <ul className="space-y-2 text-slate-400">
               {onViewProduct ? (
-                <li><button onClick={onViewProduct} className="hover:text-white transition text-left">Product</button></li>
+                <li><RouteLink href="/?scroll=product" onNavigate={onViewProduct} className="hover:text-white transition text-left">Product</RouteLink></li>
               ) : (
                 <li><a href="#product" className="hover:text-white transition">Product</a></li>
               )}
               {onViewPricing ? (
-                <li><button onClick={onViewPricing} className="hover:text-white transition text-left">Pricing</button></li>
+                <li><RouteLink href="/pricing" onNavigate={onViewPricing} className="hover:text-white transition text-left">Pricing</RouteLink></li>
               ) : (
                 <li><a href="#pricing" className="hover:text-white transition">Pricing</a></li>
               )}
               {onViewConsultation ? (
-                <li><button onClick={onViewConsultation} className="hover:text-white transition text-left">Consultation</button></li>
+                <li><RouteLink href="/?scroll=consultation" onNavigate={onViewConsultation} className="hover:text-white transition text-left">Consultation</RouteLink></li>
               ) : (
                 <li><a href="#consultation" className="hover:text-white transition">Consultation</a></li>
               )}
@@ -52,12 +53,12 @@ export default function Footer({ onViewOurStory, onViewContact, onViewProduct, o
             <h4 className="font-semibold mb-4">Company</h4>
             <ul className="space-y-2 text-slate-400">
               {onViewOurStory ? (
-                <li><button onClick={onViewOurStory} className="hover:text-white transition text-left">Our Story</button></li>
+                <li><RouteLink href="/our-story" onNavigate={onViewOurStory} className="hover:text-white transition text-left">Our Story</RouteLink></li>
               ) : (
                 <li><a href="#" className="hover:text-white transition">Our Story</a></li>
               )}
               {onViewContact ? (
-                <li><button onClick={onViewContact} className="hover:text-white transition text-left">Contact</button></li>
+                <li><RouteLink href="/contact" onNavigate={onViewContact} className="hover:text-white transition text-left">Contact</RouteLink></li>
               ) : (
                 <li><a href="#" className="hover:text-white transition">Contact</a></li>
               )}
@@ -68,22 +69,22 @@ export default function Footer({ onViewOurStory, onViewContact, onViewProduct, o
             <h4 className="font-semibold mb-4">Legal</h4>
             <ul className="space-y-2 text-slate-400">
               {onViewPrivacyPolicy ? (
-                <li><button onClick={onViewPrivacyPolicy} className="hover:text-white transition text-left">Privacy Policy</button></li>
+                <li><RouteLink href="/privacy-policy" onNavigate={onViewPrivacyPolicy} className="hover:text-white transition text-left">Privacy Policy</RouteLink></li>
               ) : (
                 <li><a href="#privacy" className="hover:text-white transition">Privacy Policy</a></li>
               )}
               {onViewTermsOfService ? (
-                <li><button onClick={onViewTermsOfService} className="hover:text-white transition text-left">Terms of Service</button></li>
+                <li><RouteLink href="/terms-of-service" onNavigate={onViewTermsOfService} className="hover:text-white transition text-left">Terms of Service</RouteLink></li>
               ) : (
                 <li><a href="#terms" className="hover:text-white transition">Terms of Service</a></li>
               )}
               {onViewRefundPolicy ? (
-                <li><button onClick={onViewRefundPolicy} className="hover:text-white transition text-left">Refund & Cancellation Policy</button></li>
+                <li><RouteLink href="/refund-cancellation" onNavigate={onViewRefundPolicy} className="hover:text-white transition text-left">Refund & Cancellation Policy</RouteLink></li>
               ) : (
                 <li><a href="#refund" className="hover:text-white transition">Refund & Cancellation Policy</a></li>
               )}
               {onViewAcceptableUsePolicy ? (
-                <li><button onClick={onViewAcceptableUsePolicy} className="hover:text-white transition text-left">Acceptable Use Policy</button></li>
+                <li><RouteLink href="/acceptable-use-policy" onNavigate={onViewAcceptableUsePolicy} className="hover:text-white transition text-left">Acceptable Use Policy</RouteLink></li>
               ) : (
                 <li><a href="#acceptable-use" className="hover:text-white transition">Acceptable Use Policy</a></li>
               )}
