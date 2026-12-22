@@ -1,0 +1,33 @@
+# KABBA
+
+> KABBA (kabba.ai) is rental business software built and used by real rental shop operators. It gives independent equipment rental businesses a digital storefront for online reservations and quoting, administrative automation, and rental operations tools such as scheduling, dispatch, inventory and availability tracking.
+
+KABBA provides software for rental businesses. It does not rent equipment. For equipment rentals in Middle Tennessee, contact Rent 'n King directly. Its storefront accepts real orders.
+
+Call or text KABBA at (615) 289-6429. Existing customers can open a support case on the support page below, even if they can't sign in.
+
+Pricing: the pricing page compares three models. The Flexible plan is the one you start online: after any trial on offer, a subscription fee each billing period plus a fee per qualifying rental transaction. A High-Volume Buy-Out and Enterprise/Custom pricing are arranged by consultation and are not available at online checkout. The current trial price, trial length, billing period and renewal price come from KABBA's billing system and are shown on the pricing page and at signup. Check them there, or call, rather than relying on a remembered figure. Subscription fees are billed in advance and transaction fees after each period. Rental transactions processed during the trial carry no transaction fee. The trial fee is non-refundable. To avoid the first renewal charge, request cancellation through the Contact page before the trial ends (see the Refund and Cancellation Policy).
+
+Consultations: anyone can request an Implementation Services consultation with the form on that page; a KABBA specialist replies within one business day. The free Rental Business Growth Consultation is for trial users and is booked after signup.
+
+## Product
+
+- [KABBA Home](https://kabba.ai/): Overview of KABBA rental software, its features, pricing summary and demos.
+- [Pricing](https://kabba.ai/pricing): The Flexible, High-Volume Buy-Out and Enterprise pricing models, what each includes, and a comparison with other rental platforms.
+- [Our Story](https://kabba.ai/our-story): Why KABBA was built inside a real rental shop and who it is for.
+- [Start Your Trial](https://kabba.ai/start-trial): Register a rental business and start the Flexible plan's trial online, with the billing schedule explained before payment.
+- [Rent 'n King storefront](https://rentnking.com/): A working rental business powered by KABBA. Do not place test orders here.
+- [Admin Demo](https://demo-admin.kabba.ai/): Sign-in page for a demo of the KABBA admin for rental operations; the Auto-fill Demo Credentials button fills in the demo login.
+
+## Services and Support
+
+- [Implementation Services](https://kabba.ai/implementation-services): Optional setup services priced separately from the software: Kabba Launch, Kabba Professional and Kabba Growth, plus Go-Live Certification. Request a consultation with the form at the bottom of the page.
+- [Contact KABBA](https://kabba.ai/contact): Phone number, support link and ways to discuss KABBA.
+- [Get Support](https://kabba.ai/support): Open a KABBA support case and get a case number and private link to follow it.
+
+## Optional
+
+- [Privacy Policy](https://kabba.ai/privacy-policy): How KABBA handles personal information, including in the KABBA.AI mobile app.
+- [Terms of Service](https://kabba.ai/terms-of-service): Terms for using the KABBA website, software and services.
+- [Refund and Cancellation Policy](https://kabba.ai/refund-cancellation): How cancellations, refunds and billing disputes are handled.
+- [Acceptable Use Policy](https://kabba.ai/acceptable-use-policy): Acceptable use guidelines for KABBA services.

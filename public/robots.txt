@@ -1,0 +1,14 @@
+# kabba.ai: KABBA rental software. Public pages are open to search engines
+# and AI search crawlers; private links and checkout steps are not.
+User-agent: *
+Allow: /
+Disallow: /support/case
+Disallow: /trial-activated
+Disallow: /analyzing-availability
+Disallow: /book-consultation
+Disallow: /payment-error
+Disallow: /setup-canceled
+Disallow: /app-shell.html
+Disallow: /old.backup/
+
+Sitemap: https://kabba.ai/sitemap.xml
