@@ -219,4 +219,7 @@ test(".htaccess serves prerendered pages before the app shell", () => {
   assert.match(ht, /RewriteRule \^\(\[a-z0-9-\]\+\)\$ \$1\.html \[L\]/);
   assert.match(ht, /AddType text\/plain \.txt/);
   assert.match(ht, /AddType application\/xml \.xml/);
+  // Backup copies answer 404, before any rule that could serve them.
+  const backupRule = ht.indexOf("RewriteRule \\.(backup|bak|old|orig|save|swp)(/|$) - [R=404,L]");
+  assert.ok(backupRule > 0 && backupRule < ht.indexOf("RewriteRule ^index\\.html$"), "backup rule comes first");
 });

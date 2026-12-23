@@ -81,12 +81,26 @@ jobs:
           test -d "$SITE_ROOT"
           test -f "$STAGE_ROOT/index.html"
           test -d "$STAGE_ROOT/assets"
-          mkdir -p "$SITE_ROOT/old.backup" "$SITE_ROOT/assets"
-          # Keep the last serving index if present; preserve an earlier backup
-          # when a previously failed deploy already moved the index out.
+          # The rollback copy lives next to the stages, outside the web root,
+          # so it is never served.
+          BACKUP_ROOT="/home/kabba/.kabba-sales-release-stage"
+          case "$BACKUP_ROOT/" in "$SITE_ROOT"/*) echo "STOP: backup folder would be inside the web root"; exit 1 ;; esac
+          mkdir -p "$BACKUP_ROOT/previous" "$SITE_ROOT/assets"
+          # Keep the last serving index and .htaccess if present; preserve an
+          # earlier backup when a previously failed deploy already moved the
+          # index out.
           if [ -f "$SITE_ROOT/index.html" ]; then
-            cp -p "$SITE_ROOT/index.html" "$SITE_ROOT/old.backup/index.html"
+            cp -p "$SITE_ROOT/index.html" "$BACKUP_ROOT/previous/index.html"
           fi
+          if [ -f "$SITE_ROOT/.htaccess" ]; then
+            cp -p "$SITE_ROOT/.htaccess" "$BACKUP_ROOT/previous/.htaccess"
+          fi
+          # Earlier deploys kept the backup in the web root: move it out (kept,
+          # not deleted).
+          if [ -d "$SITE_ROOT/old.backup" ]; then
+            mv "$SITE_ROOT/old.backup" "$BACKUP_ROOT/retired-web-root-backup-$(date -u +%Y%m%dT%H%M%SZ)"
+          fi
+          test ! -e "$SITE_ROOT/old.backup"
           # Assets are content-hashed: copy them BEFORE making the new index live.
           rsync -a "$STAGE_ROOT/assets/" "$SITE_ROOT/assets/"
           # Install .htaccess, images, and other static files, without deleting
