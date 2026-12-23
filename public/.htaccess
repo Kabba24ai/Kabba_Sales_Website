@@ -20,6 +20,9 @@ AddDefaultCharset utf-8
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # Never serve backup copies (a folder or file named *.backup, *.bak,
+  # *.old, *.orig, *.save or *.swp), even if one is left in the web root.
+  RewriteRule \.(backup|bak|old|orig|save|swp)(/|$) - [R=404,L]
   RewriteRule ^index\.html$ - [L]
 
   # /pricing → pricing.html, when that prerendered page exists. One path
