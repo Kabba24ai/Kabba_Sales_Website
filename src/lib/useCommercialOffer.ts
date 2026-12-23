@@ -30,8 +30,15 @@ function load(): Promise<CommercialOffer> {
 }
 
 export function useCommercialOffer(): OfferState {
-  const [state, setState] = useState<OfferState>(
-    cached ? { status: "ready", offer: cached } : { status: "loading", offer: null },
+  const [state, setState] = useState<OfferState>(() =>
+    // The build-time prerender (no window) never fetches and never shows a
+    // price: its static page reads like the "unavailable" state, which points
+    // to signup and sales. The browser then renders the live offer.
+    typeof window === "undefined"
+      ? { status: "unavailable", offer: null }
+      : cached
+        ? { status: "ready", offer: cached }
+        : { status: "loading", offer: null },
   );
 
   useEffect(() => {

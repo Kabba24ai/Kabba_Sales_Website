@@ -50,7 +50,7 @@ export default function Pricing({ onStartTrial, onViewDetailedPricing }: Pricing
                 : `Start for ${fee}, then only pay after you rent.`
               : status === 'loading'
                 ? 'Loading current pricing…'
-                : 'Current pricing is shown at signup.'}
+                : 'Current pricing is shown at signup. Questions? Call or text (615) 289-6429.'}
           </p>
         </div>
 

@@ -52,7 +52,7 @@ export default function AntiDemo() {
             <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
               You can explore the software instantly, see the pricing upfront, and start using it today{trial.trialCharge ? ` — all for ${trial.trialCharge}.` : '.'}
             </p>
-            <button className="group relative bg-white hover:bg-slate-100 text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg transition shadow-lg inline-flex items-center">
+            <div className="group relative cursor-pointer bg-white hover:bg-slate-100 text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg transition shadow-lg inline-flex items-center">
               <Eye className="mr-2" size={20} />
               See the Product Now
               <span className="ml-2 group-hover:translate-x-1 transition inline-block">→</span>
@@ -70,7 +70,7 @@ export default function AntiDemo() {
                   Admin Demo
                 </button>
               </div>
-            </button>
+            </div>
           </div>
         </div>
       </section>

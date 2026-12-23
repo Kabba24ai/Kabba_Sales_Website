@@ -6,7 +6,7 @@ import {
   useLocation,
   useSearchParams,
 } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 
 /* ===========================
    Components
@@ -43,9 +43,13 @@ import SetupCanceled from "./components/SetupCanceled";
 import LiveDemoModal from "./components/LiveDemoModal";
 
 import { readStoredToken } from "./lib/commercial-api";
+import { NOINDEX, canonicalUrl, routeMeta } from "./lib/site-meta";
 
 /* ===========================
    Metadata Hook
+   Every page's title, description, canonical URL and robots rule comes from
+   the shared route table (src/lib/site-meta.ts), the same one the build-time
+   prerender writes into each page's static HTML.
 =========================== */
 function setMeta(selector: string, attr: "name" | "property", key: string, content: string) {
   let meta = document.querySelector(selector);
@@ -57,31 +61,46 @@ function setMeta(selector: string, attr: "name" | "property", key: string, conte
   meta.setAttribute("content", content);
 }
 
-function usePageMetadata(title: string, description: string, path?: string) {
+function usePageMetadata(path: string) {
   useEffect(() => {
+    const { title, description, indexable } = routeMeta(path);
     document.title = title;
     setMeta('meta[name="description"]', "name", "description", description);
-    if (path) {
-      const url = `https://kabba.ai${path}`;
-      setMeta('meta[property="og:title"]', "property", "og:title", title);
-      setMeta('meta[property="og:description"]', "property", "og:description", description);
-      setMeta('meta[property="og:url"]', "property", "og:url", url);
-      setMeta('meta[property="og:type"]', "property", "og:type", "website");
-      let canonical = document.querySelector('link[rel="canonical"]');
-      if (!canonical) {
-        canonical = document.createElement("link");
-        canonical.setAttribute("rel", "canonical");
-        document.head.appendChild(canonical);
-      }
-      canonical.setAttribute("href", url);
+    // Structured data written for another page by the prerender never stays behind.
+    document
+      .querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"][data-route]')
+      .forEach((s) => {
+        if (s.dataset.route !== path) s.remove();
+      });
+    if (!indexable) {
+      // A private page: keep it out of search results.
+      setMeta('meta[name="robots"]', "name", "robots", NOINDEX);
+      document.querySelector('link[rel="canonical"]')?.remove();
+      document.querySelector('meta[property="og:url"]')?.remove();
       return () => {
-        // Other pages set only title and description; never leave this page's URL behind.
-        document.querySelector('link[rel="canonical"]')?.remove();
-        document.querySelector('meta[property="og:url"]')?.remove();
+        document.querySelector('meta[name="robots"]')?.remove();
       };
     }
-    return undefined;
-  }, [title, description, path]);
+    // A public page: no robots rule left over from a private page or the app shell.
+    document.querySelector('meta[name="robots"]')?.remove();
+    const url = canonicalUrl(path);
+    setMeta('meta[property="og:title"]', "property", "og:title", title);
+    setMeta('meta[property="og:description"]', "property", "og:description", description);
+    setMeta('meta[property="og:url"]', "property", "og:url", url);
+    setMeta('meta[property="og:type"]', "property", "og:type", "website");
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", url);
+    return () => {
+      // Never leave this page's URL behind for the next page.
+      document.querySelector('link[rel="canonical"]')?.remove();
+      document.querySelector('meta[property="og:url"]')?.remove();
+    };
+  }, [path]);
 }
 
 /* ===========================
@@ -89,10 +108,7 @@ function usePageMetadata(title: string, description: string, path?: string) {
 =========================== */
 
 function HomePage() {
-  usePageMetadata(
-    "KABBA | Rental Software Built by Real Rental Shop Operators",
-    "KABBA is modern rental software built and used by real rental shop owners."
-  );
+  usePageMetadata("/");
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -150,10 +166,7 @@ function PricingPageWrapper({
 }: {
   onOpenLiveDemo: () => void;
 }) {
-  usePageMetadata(
-    "Rental Software Pricing That Respects Cash Flow | KABBA",
-    "Flexible rental software pricing built for seasonal businesses."
-  );
+  usePageMetadata("/pricing");
 
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -174,9 +187,23 @@ function PricingPageWrapper({
 
 /* ---------- Legal / Content Wrappers ---------- */
 
-function simpleWrapper(Component: any, title: string, description: string) {
+interface ContentPageProps {
+  onBack: () => void;
+  onStartTrial: () => void;
+  onViewPricing: () => void;
+  onViewOurStory: () => void;
+  onViewContact: () => void;
+  onViewProduct: () => void;
+  onViewConsultation: () => void;
+  onViewPrivacyPolicy?: () => void;
+  onViewTermsOfService?: () => void;
+  onViewRefundPolicy?: () => void;
+  onViewAcceptableUsePolicy?: () => void;
+}
+
+function simpleWrapper(Component: ComponentType<ContentPageProps>, path: string) {
   return function Wrapper() {
-    usePageMetadata(title, description);
+    usePageMetadata(path);
     const navigate = useNavigate();
     return (
       <Component
@@ -196,42 +223,18 @@ function simpleWrapper(Component: any, title: string, description: string) {
   };
 }
 
-const OurStoryWrapper = simpleWrapper(
-  OurStory,
-  "Our Story | Built Inside a Real Rental Shop | KABBA",
-  "Why KABBA was built inside a real rental business."
-);
+const OurStoryWrapper = simpleWrapper(OurStory, "/our-story");
 
-const ContactPageWrapper = simpleWrapper(
-  ContactPage,
-  "Contact KABBA | Talk to Real Rental Software Operators",
-  "Contact the KABBA team."
-);
+const ContactPageWrapper = simpleWrapper(ContactPage, "/contact");
 
-const PrivacyPolicyPageWrapper = simpleWrapper(
-  PrivacyPolicyPage,
-  "Privacy Policy | KABBA Rental Software",
-  "How KABBA protects your information."
-);
+const PrivacyPolicyPageWrapper = simpleWrapper(PrivacyPolicyPage, "/privacy-policy");
 
-const TermsOfServicePageWrapper = simpleWrapper(
-  TermsOfServicePage,
-  "Terms of Service | KABBA Rental Software",
-  "Terms and conditions for using KABBA."
-);
+const TermsOfServicePageWrapper = simpleWrapper(TermsOfServicePage, "/terms-of-service");
 
-const RefundCancellationPageWrapper = simpleWrapper(
-  RefundCancellationPage,
-  "Refund & Cancellation Policy | KABBA",
-  "KABBA refund and cancellation policy."
-);
+const RefundCancellationPageWrapper = simpleWrapper(RefundCancellationPage, "/refund-cancellation");
 
 function ImplementationServicesWrapper() {
-  usePageMetadata(
-    "Implementation Services | Kabba Launch, Professional & Growth | KABBA",
-    "We build your online rental business: website, catalog, payments, SMS and email automation, team setup and Go-Live Certification. Kabba Launch $997, Kabba Professional $1,997, Kabba Growth $495/month. Request a consultation.",
-    "/implementation-services"
-  );
+  usePageMetadata("/implementation-services");
   const navigate = useNavigate();
   const location = useLocation();
   useEffect(() => {
@@ -262,11 +265,7 @@ function ImplementationServicesWrapper() {
 */
 
 function SupportPageWrapper() {
-  usePageMetadata(
-    "Get Support | KABBA",
-    "Open a Kabba support case, even if you can't sign in. You get a case number and a private link to follow it.",
-    "/support"
-  );
+  usePageMetadata("/support");
   const navigate = useNavigate();
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -290,24 +289,14 @@ function SupportPageWrapper() {
 }
 
 function SupportCaseWrapper() {
-  usePageMetadata("Your Support Case | KABBA", "Follow and reply to your Kabba support case.");
+  // A private page: the route table marks it noindex.
+  usePageMetadata("/support/case");
   const navigate = useNavigate();
-  useEffect(() => {
-    // A private page: keep it out of search results.
-    setMeta('meta[name="robots"]', "name", "robots", "noindex, nofollow");
-    return () => {
-      document.querySelector('meta[name="robots"]')?.remove();
-    };
-  }, []);
 
   return <SupportCasePage onNewRequest={() => navigate("/support")} onHome={() => navigate("/")} />;
 }
 
-const AcceptableUsePolicyPageWrapper = simpleWrapper(
-  AcceptableUsePolicyPage,
-  "Acceptable Use Policy | KABBA",
-  "Guidelines for acceptable use."
-);
+const AcceptableUsePolicyPageWrapper = simpleWrapper(AcceptableUsePolicyPage, "/acceptable-use-policy");
 
 /* ---------- Onboarding ----------
    Critical path: /start-trial (registration + payment) → /trial-activated.
@@ -318,10 +307,7 @@ const AcceptableUsePolicyPageWrapper = simpleWrapper(
 */
 
 function OnboardingSignupWrapper() {
-  usePageMetadata(
-    "Start Your Trial | KABBA",
-    "Register your rental business and start your KABBA trial."
-  );
+  usePageMetadata("/start-trial");
   const navigate = useNavigate();
 
   return (
@@ -333,7 +319,7 @@ function OnboardingSignupWrapper() {
 }
 
 function TrialActivatedWrapper() {
-  usePageMetadata("Trial Activated | KABBA", "Your KABBA trial is active.");
+  usePageMetadata("/trial-activated");
   const navigate = useNavigate();
 
   return (
@@ -345,10 +331,7 @@ function TrialActivatedWrapper() {
 }
 
 function AnalyzingAvailabilityWrapper() {
-  usePageMetadata(
-    "Book Your Onboarding Consultation | KABBA",
-    "Request an optional weekday setup and strategy session with the KABBA team."
-  );
+  usePageMetadata("/analyzing-availability");
   const navigate = useNavigate();
   const token = readStoredToken();
 
@@ -363,10 +346,7 @@ function AnalyzingAvailabilityWrapper() {
 
 /** The private, expiring link from the customer's email: /book-consultation?t=… */
 function BookConsultationLinkWrapper() {
-  usePageMetadata(
-    "Book Your Onboarding Consultation | KABBA",
-    "Request an optional weekday setup and strategy session with the KABBA team."
-  );
+  usePageMetadata("/book-consultation");
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const linkToken = searchParams.get("t");
@@ -382,6 +362,7 @@ function BookConsultationLinkWrapper() {
 }
 
 function PaymentErrorWrapper() {
+  usePageMetadata("/payment-error");
   const navigate = useNavigate();
   return (
     <PaymentError
@@ -392,6 +373,7 @@ function PaymentErrorWrapper() {
 }
 
 function SetupCanceledWrapper() {
+  usePageMetadata("/setup-canceled");
   const navigate = useNavigate();
   return (
     <SetupCanceled
@@ -405,11 +387,16 @@ function SetupCanceledWrapper() {
    App
 =========================== */
 
-function App() {
+/**
+ * The routes and the live-demo modal, without a router: the browser renders
+ * them under BrowserRouter (App below), the build-time prerender under
+ * StaticRouter (src/entry-server.tsx).
+ */
+export function AppRoutes() {
   const [isLiveDemoModalOpen, setIsLiveDemoModalOpen] = useState(false);
 
   return (
-    <Router>
+    <>
       <Routes>
         <Route path="/" element={<HomePage />} />
 
@@ -467,6 +454,14 @@ function App() {
           window.open("https://capstonerentals.kabba.io/", "_blank");
         }}
       />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppRoutes />
     </Router>
   );
 }

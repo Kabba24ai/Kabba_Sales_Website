@@ -172,8 +172,8 @@ export default function Features() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-4">
-                <button
-                  className="group relative inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all duration-200 shadow-md hover:shadow-lg"
+                <div
+                  className="group relative cursor-pointer inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all duration-200 shadow-md hover:shadow-lg"
                 >
                   <Eye className="mr-2" size={20} />
                   Explore the Demo
@@ -191,7 +191,7 @@ export default function Features() {
                       Admin Demo
                     </button>
                   </div>
-                </button>
+                </div>
                 <a
                   href="#consultation"
                   className="inline-flex items-center justify-center px-8 py-4 bg-white text-blue-600 font-semibold rounded-lg border-2 border-blue-600 hover:bg-blue-50 transition-all duration-200 shadow-sm hover:shadow-md"

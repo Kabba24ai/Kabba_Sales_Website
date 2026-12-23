@@ -243,7 +243,7 @@ export default function PricingPageV2({
                   </>
                 ) : (
                   <div className="text-slate-300">
-                    {pricingUnavailable ? 'Current pricing is shown at signup.' : 'Loading current pricing…'}
+                    {pricingUnavailable ? 'Current pricing is shown at signup. Questions? Call or text (615) 289-6429.' : 'Loading current pricing…'}
                   </div>
                 )}
               </div>
