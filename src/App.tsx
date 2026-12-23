@@ -379,6 +379,7 @@ function SetupCanceledWrapper() {
     <SetupCanceled
       onRestartSetup={() => navigate("/start-trial")}
       onBackToPricing={() => navigate("/pricing")}
+      onContact={() => navigate("/contact")}
     />
   );
 }
@@ -451,7 +452,9 @@ export function AppRoutes() {
         onClose={() => setIsLiveDemoModalOpen(false)}
         onContinue={() => {
           setIsLiveDemoModalOpen(false);
-          window.open("https://capstonerentals.kabba.io/", "_blank");
+          // Rent 'n King: a working rental business that runs on KABBA (the
+          // modal warns that its orders are real).
+          window.open("https://rentnking.com/", "_blank");
         }}
       />
     </>

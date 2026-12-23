@@ -1,11 +1,13 @@
 import { XCircle, RefreshCw, ArrowLeft, Mail } from 'lucide-react';
+import RouteLink from './RouteLink';
 
 interface SetupCanceledProps {
   onRestartSetup: () => void;
   onBackToPricing: () => void;
+  onContact?: () => void;
 }
 
-export default function SetupCanceled({ onRestartSetup, onBackToPricing }: SetupCanceledProps) {
+export default function SetupCanceled({ onRestartSetup, onBackToPricing, onContact }: SetupCanceledProps) {
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
@@ -57,13 +59,14 @@ export default function SetupCanceled({ onRestartSetup, onBackToPricing }: Setup
               Back to Pricing
             </button>
 
-            <a
-              href="mailto:support@kabba.com"
+            <RouteLink
+              href="/contact"
+              onNavigate={onContact}
               className="w-full flex items-center justify-center gap-2 text-gray-500 hover:text-gray-400 font-medium py-3 transition-colors text-sm"
             >
               <Mail className="w-4 h-4" />
               Contact Us
-            </a>
+            </RouteLink>
 
             <a
               href="tel:6152896429"
