@@ -149,14 +149,55 @@ test("sitemap.xml lists exactly the public pages", () => {
   assert.deepEqual(locs, publicRoutes.map((r) => canonicalUrl(r.path)).sort());
 });
 
-test("robots.txt closes the private routes and names the sitemap", () => {
+// robots.txt as groups: consecutive User-agent lines share the rules after them.
+const robotsGroups = (txt) => {
+  const groups = [];
+  let current = null;
+  let lastWasAgent = false;
+  for (const raw of txt.split("\n")) {
+    const m = raw.replace(/#.*/, "").trim().match(/^([A-Za-z-]+):\s*(.*)$/);
+    if (!m) continue;
+    const key = m[1].toLowerCase();
+    if (key === "user-agent") {
+      if (!lastWasAgent) groups.push((current = { agents: [], disallow: [] }));
+      current.agents.push(m[2].toLowerCase());
+      lastWasAgent = true;
+      continue;
+    }
+    lastWasAgent = false;
+    if (key === "disallow" && current) current.disallow.push(m[2]);
+  }
+  return groups;
+};
+// The group a crawler obeys: the one that names it, otherwise the * group.
+const groupFor = (groups, agent) =>
+  groups.find((g) => g.agents.includes(agent.toLowerCase())) ?? groups.find((g) => g.agents.includes("*"));
+
+test("robots.txt opens the public pages to search and AI search crawlers, closes the private routes, and names the sitemap", () => {
   const robots = read("robots.txt");
-  const disallowed = [...robots.matchAll(/^Disallow: (\S+)$/gm)].map((m) => m[1]);
-  for (const r of privateRoutes) assert.ok(disallowed.includes(r.path), `robots.txt disallows ${r.path}`);
-  for (const r of publicRoutes) {
-    assert.ok(!disallowed.some((d) => r.path === d || (r.path !== "/" && r.path.startsWith(d))), `robots.txt leaves ${r.path} open`);
+  const groups = robotsGroups(robots);
+  for (const agent of ["*", "OAI-SearchBot", "ChatGPT-User", "Googlebot", "Bingbot"]) {
+    const g = groupFor(groups, agent);
+    assert.ok(g, `robots.txt has rules for ${agent}`);
+    for (const r of privateRoutes) assert.ok(g.disallow.includes(r.path), `${agent}: robots.txt disallows ${r.path}`);
+    for (const r of publicRoutes) {
+      assert.ok(!g.disallow.some((d) => r.path === d || (r.path !== "/" && r.path.startsWith(d))), `${agent}: robots.txt leaves ${r.path} open`);
+    }
+    // Only app routes and the app shell are listed: robots.txt names no server paths.
+    for (const d of g.disallow) {
+      assert.ok(d === "/app-shell.html" || privateRoutes.some((r) => r.path === d), `${agent}: ${d} is an app route`);
+    }
   }
   assert.match(robots, /^Sitemap: https:\/\/kabba\.ai\/sitemap\.xml$/m);
+});
+
+test("robots.txt closes AI training crawlers, as rentnking.com does", () => {
+  const groups = robotsGroups(read("robots.txt"));
+  for (const agent of ["GPTBot", "ClaudeBot", "Google-Extended", "CCBot", "Applebot-Extended", "meta-externalagent", "Bytespider", "Amazonbot"]) {
+    const g = groupFor(groups, agent);
+    assert.ok(g.agents.includes(agent.toLowerCase()), `${agent} has its own group`);
+    assert.deepEqual(g.disallow, ["/"], `${agent} is closed`);
+  }
 });
 
 test("llms.txt links only to public pages and names no price", () => {
